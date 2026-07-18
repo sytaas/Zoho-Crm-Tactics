@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Zoho CRM New Lead Alarm",
+  "version": "6.0",
+  "description": "Zoho CRM mein New Lead popup aane par alarm bajata hai - clean, lightweight, single alert",
+  "permissions": ["alarms", "notifications", "storage", "scripting", "tabs", "offscreen"],
+  "host_permissions": [
+    "https://*.zoho.com/*",
+    "https://*.zohocrm.com/*",
+    "https://*.zoho.in/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.zoho.com/*",
+        "https://*.zohocrm.com/*",
+        "https://*.zoho.in/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

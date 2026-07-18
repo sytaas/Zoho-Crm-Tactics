@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 270px;
+    font-family: 'Segoe UI', sans-serif;
+    background: #14141f;
+    color: #fff;
+  }
+  .header {
+    background: linear-gradient(135deg, #ff3b3b, #ff6b35);
+    padding: 14px 18px;
+  }
+  .header h1 { font-size: 14px; font-weight: 700; }
+  .header p { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+  .body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e1e2e;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #555;
+    flex-shrink: 0;
+  }
+  .dot.active {
+    background: #ff3b3b;
+    box-shadow: 0 0 8px #ff3b3b;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.4; } }
+
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    width: 100%;
+  }
+  #testBtn { background: #2563eb; }
+  #stopBtn { background: #dc2626; }
+  button:disabled { opacity: 0.6; cursor: default; }
+
+  .info {
+    font-size: 10.5px;
+    color: #888;
+    line-height: 1.5;
+    border-left: 2px solid #ff6b35;
+    padding-left: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔔 Zoho Lead Alarm</h1>
+    <p>Naya lead aate hi alert</p>
+  </div>
+  <div class="body">
+    <div class="status">
+      <div class="dot" id="dot"></div>
+      <span id="statusText">Checking...</span>
+    </div>
+    <button id="testBtn">🔊 Test Alarm</button>
+    <button id="stopBtn">🛑 Stop Alarm</button>
+    <div class="info">Ek hi alarm bajega chahe kitne bhi Zoho tabs khule hon.</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
