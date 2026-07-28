@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 280px;
+    font-family: 'Segoe UI', sans-serif;
+    background: #14141f;
+    color: #fff;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #ff3b3b, #ff6b35);
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .header h1 { font-size: 14px; font-weight: 700; }
+  .header p { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+  .body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  /* Counter Card */
+  .counter-card {
+    background: linear-gradient(135deg, #1a1f3a, #1e2a4a);
+    border: 1px solid #2a3a6a;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .counter-left {}
+  .counter-label {
+    font-size: 11px;
+    color: #8899cc;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .counter-date {
+    font-size: 10px;
+    color: #556;
+    margin-top: 3px;
+  }
+  .counter-number {
+    font-size: 42px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(99, 179, 255, 0.5);
+  }
+  .counter-number.has-leads {
+    color: #63b3ff;
+    text-shadow: 0 0 20px rgba(99, 179, 255, 0.6);
+  }
+  .badge {
+    background: #1e3a5f;
+    border: 1px solid #2a5a9a;
+    border-radius: 8px;
+    padding: 6px 10px;
+    text-align: center;
+  }
+  .badge-icon { font-size: 22px; }
+  .badge-text { font-size: 9px; color: #6699cc; margin-top: 2px; }
+
+  /* Status row */
+  .status {
+    display: flex; align-items: center; gap: 8px;
+    background: #1e1e2e; border-radius: 8px; padding: 10px 12px;
+    font-size: 12px;
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #2d6a2d; flex-shrink: 0;
+  }
+  .dot.active {
+    background: #ff3b3b;
+    box-shadow: 0 0 8px #ff3b3b;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+
+  /* Buttons */
+  .btns { display: flex; gap: 8px; }
+  button {
+    border: none; border-radius: 8px; padding: 10px;
+    font-size: 12px; font-weight: 600; color: white;
+    cursor: pointer; flex: 1;
+  }
+  #testBtn { background: #1d4ed8; }
+  #stopBtn { background: #b91c1c; }
+  button:disabled { opacity: 0.5; cursor: default; }
+
+  .divider {
+    border: none; border-top: 1px solid #222238; margin: 2px 0;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>🔔 Zoho Lead Alarm</h1>
+      <p>Naya lead aate hi alert</p>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- Today's Counter -->
+    <div class="counter-card">
+      <div class="counter-left">
+        <div class="counter-label">Today's New Leads</div>
+        <div class="counter-number" id="countNum">0</div>
+        <div class="counter-date" id="countDate">—</div>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">📋</div>
+        <div class="badge-text">Aaj ka<br>count</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Alarm Status -->
+    <div class="status">
+      <div class="dot" id="dot"></div>
+      <span id="statusText">Loading...</span>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btns">
+      <button id="testBtn">🔊 Test</button>
+      <button id="stopBtn">🛑 Stop</button>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
